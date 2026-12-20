@@ -1,0 +1,372 @@
+/* Kirena · Korean Cosmetics Pastel Theme (Rosita Pastel & Celeste Pastel) */
+
+:root,
+.layout-theme-light {
+    --kirena-rose-50: #fdf5f8;
+    --kirena-rose-100: #fae6ee;
+    --kirena-rose-200: #f3cddb;
+    --kirena-rose-300: #e9b1c6;
+    --kirena-rose-400: #dc8fae;
+    --kirena-rose-500: #c96f91;
+    --kirena-rose-600: #b75d80;
+
+    --kirena-sky-50: #f3f9fd;
+    --kirena-sky-100: #e2f1fa;
+    --kirena-sky-200: #c7e3f4;
+    --kirena-sky-300: #a4d0eb;
+    --kirena-sky-400: #81b9df;
+    --kirena-sky-500: #639ec9;
+    --kirena-sky-600: #4f88b3;
+
+    --kirena-ink: #433a46;
+    --kirena-ink-muted: #7d7282;
+
+    --surface-a: #fffcfd;
+    --surface-b: #faf6f8;
+    --surface-c: #f5edf2;
+    --surface-d: #ede0e7;
+    --surface-e: #fffcfd;
+    --surface-f: #fffcfd;
+
+    --surface-0: #fffcfd;
+    --surface-50: #faf5f7;
+    --surface-100: #f4ebf0;
+    --surface-200: #eadce4;
+    --surface-300: #dccad4;
+    --surface-400: #b5a3ae;
+    --surface-500: #8f7e8a;
+    --surface-600: #6d5f6a;
+    --surface-700: #554853;
+    --surface-800: #453a44;
+    --surface-900: #3a3039;
+
+    --surface-ground: #faf6f8;
+    --surface-section: #fffcfd;
+    --surface-card: #fffcfd;
+    --surface-overlay: #fffcfd;
+    --surface-border: #efe2e8;
+    --surface-hover: #f7eef3;
+
+    --text-color: #4d4350;
+    --text-color-secondary: #7e7382;
+    --primary-color: #c96f91;
+    --primary-color-text: #ffffff;
+    --primary-400: #dc8fae;
+    --primary-500: #c96f91;
+
+    --focus-ring: 0 0 0 0.2rem rgba(201, 111, 145, 0.24);
+    --maskbg: rgba(74, 59, 71, 0.28);
+    --highlight-bg: #fcecf2;
+    --highlight-text-color: #9e4b6b;
+    --card-shadow: 0 10px 30px rgba(185, 144, 165, 0.09), 0 2px 8px rgba(130, 185, 222, 0.06);
+}
+
+/* Gentle ambient pastel canvas that never glares */
+.layout-theme-light body,
+body {
+    background-color: var(--surface-ground);
+    background-image:
+        radial-gradient(circle at 8% 12%, rgba(249, 219, 230, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 92% 88%, rgba(213, 235, 249, 0.55) 0%, transparent 44%);
+    background-attachment: fixed;
+    color: var(--text-color);
+}
+
+/* Soft brand wordmark & badges */
+.kirena-brand-wordmark {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--surface-900);
+    font-size: 1.25rem;
+}
+
+.kirena-brand-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    margin-left: 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, var(--kirena-rose-100), var(--kirena-sky-100));
+    color: #7c4b62;
+    border: 1px solid var(--kirena-rose-200);
+}
+
+/* PrimeNG Button Soft Pastel Harmonization */
+.p-button {
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    background: var(--kirena-rose-500);
+    border-color: var(--kirena-rose-500);
+    color: #ffffff;
+
+    &:enabled:hover {
+        background: var(--kirena-rose-600);
+        border-color: var(--kirena-rose-600);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(201, 111, 145, 0.22);
+    }
+
+    &:focus {
+        box-shadow: var(--focus-ring);
+    }
+
+    &:disabled,
+    &.p-disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    &.p-button-success {
+        background: #d9edf9;
+        border-color: #b7daf0;
+        color: #2c5b7c;
+
+        &:enabled:hover {
+            background: #c5e3f6;
+            border-color: #9ecce9;
+            color: #214a66;
+            box-shadow: 0 6px 14px rgba(129, 185, 223, 0.26);
+        }
+    }
+
+    &.p-button-help {
+        background: #fae4ec;
+        border-color: #f0c7d6;
+        color: #7e3d57;
+
+        &:enabled:hover {
+            background: #f5d3e0;
+            border-color: #e7b3c7;
+            color: #692e45;
+            box-shadow: 0 6px 14px rgba(220, 143, 174, 0.24);
+        }
+    }
+
+    &.p-button-warning {
+        background: #fce7e8;
+        border-color: #f4c6ca;
+        color: #96424a;
+
+        &:enabled:hover {
+            background: #f8d5d8;
+            border-color: #ecb1b7;
+            color: #7d323a;
+            box-shadow: 0 6px 14px rgba(226, 150, 158, 0.24);
+        }
+    }
+
+    &.p-button-secondary {
+        background: #f3edf1;
+        border-color: #e3d6de;
+        color: #5a4e5c;
+
+        &:enabled:hover {
+            background: #eae0e6;
+            border-color: #d6c5d0;
+            color: #433a46;
+        }
+    }
+
+    &.p-button-text {
+        background: transparent;
+        border-color: transparent;
+        color: var(--kirena-rose-500);
+
+        &:enabled:hover {
+            background: var(--kirena-rose-50);
+            border-color: transparent;
+            color: var(--kirena-rose-600);
+            box-shadow: none;
+        }
+    }
+}
+
+/* Soft Toolbar & Cards */
+.p-toolbar {
+    background: linear-gradient(135deg, #fdf4f7 0%, #f1f8fd 100%);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+}
+
+.card {
+    border-radius: 18px;
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--card-shadow);
+    background: var(--surface-card);
+}
+
+/* PrimeNG Table Soft Pastel Treatment */
+.p-datatable {
+    .p-datatable-header {
+        background: transparent;
+        border: 0 none;
+        padding: 0.5rem 0 1.25rem 0;
+        color: var(--surface-900);
+    }
+
+    .p-datatable-thead > tr > th {
+        background: linear-gradient(180deg, #faf2f6 0%, #f3f8fc 100%);
+        color: #5b4d5d;
+        border-color: var(--surface-border);
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+        padding: 1rem 1rem;
+    }
+
+    .p-datatable-tbody > tr {
+        background: var(--surface-card);
+        color: var(--text-color);
+        transition: background-color 0.18s ease;
+
+        > td {
+            border-color: #f3e8ee;
+            padding: 0.9rem 1rem;
+        }
+
+        &:hover {
+            background: #fdf6f9 !important;
+        }
+    }
+
+    .p-paginator {
+        background: transparent;
+        border: 0 none;
+        padding-top: 1rem;
+
+        .p-paginator-pages .p-paginator-page {
+            border-radius: 10px;
+            color: var(--text-color-secondary);
+
+            &.p-highlight {
+                background: linear-gradient(135deg, var(--kirena-rose-100), var(--kirena-sky-100));
+                color: #6b3c52;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+/* Inputs, Dropdowns & Passwords */
+.p-inputtext,
+.p-dropdown {
+    border-radius: 12px;
+    border-color: #e6d7df;
+    background: #fffcfd;
+    color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:enabled:hover,
+    &:not(.p-disabled):hover {
+        border-color: var(--kirena-rose-300);
+    }
+
+    &:enabled:focus,
+    &.p-focus {
+        border-color: var(--kirena-rose-400);
+        box-shadow: var(--focus-ring);
+    }
+}
+
+.p-dropdown-panel {
+    border-radius: 14px;
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--card-shadow);
+
+    .p-dropdown-items .p-dropdown-item {
+        border-radius: 8px;
+        margin: 0.15rem 0.4rem;
+
+        &.p-highlight {
+            background: var(--highlight-bg);
+            color: var(--highlight-text-color);
+        }
+
+        &:not(.p-highlight):not(.p-disabled):hover {
+            background: var(--kirena-sky-50);
+        }
+    }
+}
+
+.p-checkbox .p-checkbox-box {
+    border-radius: 6px;
+    border-color: #dccad4;
+
+    &.p-highlight {
+        background: var(--kirena-rose-500);
+        border-color: var(--kirena-rose-500);
+    }
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+    background: var(--kirena-rose-400);
+}
+
+.p-radiobutton .p-radiobutton-box.p-highlight {
+    border-color: var(--kirena-rose-500);
+    background: var(--kirena-rose-500);
+}
+
+/* Dialogs & Sidebars */
+.p-dialog {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    box-shadow: 0 20px 45px rgba(164, 127, 146, 0.18);
+
+    .p-dialog-header {
+        background: linear-gradient(135deg, #fdf3f7 0%, #f1f8fd 100%);
+        border-bottom: 1px solid var(--surface-border);
+        color: var(--surface-900);
+        padding: 1.25rem 1.5rem;
+    }
+
+    .p-dialog-content {
+        background: #fffcfd;
+        padding: 1.5rem;
+    }
+}
+
+.p-sidebar {
+    background: #fffcfd;
+    border-left: 1px solid var(--surface-border);
+}
+
+/* Pastel alert pill */
+.kirena-alert,
+p[role="alert"] {
+    background: #fdf0f2;
+    border: 1px solid #f4cfd5;
+    color: #9b4854;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+}
+
+/* SweetAlert2 Soft Pastel Overrides */
+.swal2-popup {
+    border-radius: 20px !important;
+    background: #fffcfd !important;
+    color: #4d4350 !important;
+    border: 1px solid #efe2e8 !important;
+}
+
+.swal2-styled.swal2-confirm {
+    background-color: #c96f91 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.swal2-styled.swal2-cancel {
+    background-color: #e2f1fa !important;
+    color: #346282 !important;
+    border-radius: 12px !important;
+}

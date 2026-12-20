@@ -1,0 +1,68 @@
+.kirena-thumb {
+    border-radius: 12px;
+    border: 2px solid #f3d6e1;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(185, 144, 165, 0.14);
+}
+
+.kirena-no-img {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    background: #faf2f6;
+    border: 1px dashed #e2cad5;
+    color: #a895a1;
+}
+
+.kirena-id-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    background: #eef6fc;
+    color: #3f7296;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.kirena-cat-pill {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #fae6ee;
+    color: #7d3e58;
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+.kirena-stock-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: #e2f1fa;
+    color: #2c5b7c;
+    font-weight: 600;
+    font-size: 0.82rem;
+
+    &.kirena-stock-low {
+        background: #fce7e8;
+        color: #96424a;
+    }
+}
+
+.kirena-status-pill {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e2f1fa, #fae6ee);
+    color: #5b4455;
+    font-weight: 600;
+    font-size: 0.78rem;
+
+    &.kirena-status-agotado {
+        background: #fce7e8;
+        color: #96424a;
+    }
+}

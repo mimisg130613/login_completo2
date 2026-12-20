@@ -1,0 +1,16 @@
+.kirena-section-header {
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fdf4f7 0%, #f1f8fd 100%);
+    border: 1px solid var(--surface-border);
+}
+
+.kirena-id-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    background: #eef6fc;
+    color: #3f7296;
+    font-weight: 600;
+    font-size: 0.85rem;
+}

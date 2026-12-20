@@ -1,0 +1,27 @@
+.kirena-thumb {
+    border-radius: 12px;
+    border: 2px solid #f3d6e1;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(185, 144, 165, 0.14);
+}
+
+.kirena-id-chip {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    background: #eef6fc;
+    color: #3f7296;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.kirena-status-pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fcebf1, #e8f4fb);
+    border: 1px solid #efd5e0;
+    color: #6d4057;
+    font-weight: 600;
+    font-size: 0.85rem;
+}

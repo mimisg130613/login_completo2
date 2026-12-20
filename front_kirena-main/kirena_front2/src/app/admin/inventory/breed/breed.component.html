@@ -1,0 +1,66 @@
+<div class="card">
+    <div class="kirena-section-header flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <span class="kirena-brand-tag ml-0 mb-2">Paleta Kirena</span>
+            <h1 class="m-0">Categoría</h1>
+        </div>
+        <button pButton type="button" label="Nueva Categoría" icon="pi pi-plus" class="p-button-success" (click)="showDialog()"></button>
+    </div>
+
+    <div *ngIf="localModeMessage" class="mb-3 p-3 border-round-xl text-sm font-medium" style="background: #e2f1fa; color: #2c5b7c; border: 1px solid #c7e3f4;">
+        <i class="pi pi-info-circle mr-2"></i>{{ localModeMessage }}
+    </div>
+
+    <p *ngIf="errorMessage && !visible" role="alert" class="mb-3">{{ errorMessage }}</p>
+
+    <p-table [value]="breeds" [loading]="loading" responsiveLayout="scroll" [tableStyle]="{ 'min-width': '40rem' }">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>ID</th>
+                <th>NOMBRE</th>
+                <th>DETALLE</th>
+                <th>ACCIÓN</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-categoria>
+            <tr>
+                <td><span class="kirena-id-chip">#{{ categoria.id }}</span></td>
+                <td class="font-medium">{{ categoria.nombre || categoria.name }}</td>
+                <td style="color: var(--text-color-secondary);">{{ categoria.detalle || '-' }}</td>
+                <td>
+                    <div class="flex">
+                        <button pButton pRipple type="button" icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" aria-label="Editar categoría" (click)="editBreed(categoria)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-rounded p-button-warning" aria-label="Eliminar categoría" (click)="deleteBreed(categoria)"></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr><td colspan="4" class="text-center py-4" style="color: var(--text-color-secondary);">No se encontraron categorías.</td></tr>
+        </ng-template>
+    </p-table>
+</div>
+
+<p-dialog [header]="breedId > 0 ? 'Editar Categoría' : 'Categoría'" [(visible)]="visible" [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }" [style]="{ width: '32rem', maxWidth: '95vw' }"
+    [draggable]="false" [resizable]="false" class="p-fluid">
+    <form [formGroup]="breedForm" (ngSubmit)="saveBreed()">
+        <div class="field">
+            <label for="cat-nombre">Nombre</label>
+            <input type="text" pInputText id="cat-nombre" formControlName="name" placeholder="Ej. Limpiadores, Sérums, Mascarillas..." autocomplete="off">
+            <small *ngIf="breedForm.controls.name.invalid && breedForm.controls.name.touched" class="ng-dirty ng-invalid text-red-500">El campo nombre es obligatorio.</small>
+        </div>
+
+        <div class="field">
+            <label for="cat-detalle">Detalle</label>
+            <input type="text" pInputText id="cat-detalle" formControlName="detalle" placeholder="Ej. Productos hidratantes para cuidado diario" autocomplete="off">
+        </div>
+
+        <p *ngIf="errorMessage" role="alert" class="mb-3">{{ errorMessage }}</p>
+
+        <div class="flex gap-2 justify-content-end mt-3">
+            <button pButton pRipple type="button" label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="visible = false" [disabled]="saving"></button>
+            <button pButton pRipple type="submit" label="Guardar" icon="pi pi-check" [loading]="saving" [disabled]="saving"></button>
+        </div>
+    </form>
+</p-dialog>

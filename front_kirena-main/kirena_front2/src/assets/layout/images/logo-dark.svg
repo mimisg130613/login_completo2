@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kirenaGradLight" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4C4D7"/>
+      <stop offset="52%" stop-color="#E5A2BE"/>
+      <stop offset="100%" stop-color="#9CCBE8"/>
+    </linearGradient>
+    <linearGradient id="kirenaPetalSky" x1="20" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9EEF9"/>
+      <stop offset="100%" stop-color="#9BC9E6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#kirenaGradLight)"/>
+  <circle cx="32" cy="32" r="21" fill="#FFFCFD" fill-opacity="0.35"/>
+  <path d="M32 14C36.2 21.5 41.5 25.8 49 30C41.5 34.2 36.2 38.5 32 46C27.8 38.5 22.5 34.2 15 30C22.5 25.8 27.8 21.5 32 14Z" fill="#FFFCFD"/>
+  <circle cx="32" cy="30" r="5.5" fill="url(#kirenaPetalSky)"/>
+  <circle cx="44" cy="19" r="2.6" fill="#FFFCFD" fill-opacity="0.9"/>
+</svg>

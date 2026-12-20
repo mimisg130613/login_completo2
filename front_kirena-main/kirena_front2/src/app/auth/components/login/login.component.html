@@ -1,0 +1,136 @@
+<div class="kirena-login-shell flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden px-3 py-5">
+    <div class="flex flex-column align-items-center justify-content-center w-full" style="max-width: 34rem;">
+        <div class="flex align-items-center gap-3 mb-4">
+            <img src="assets/layout/images/{{layoutService.config().colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="Logo Kirena" class="w-4rem flex-shrink-0">
+            <div>
+                <div class="kirena-brand-wordmark text-2xl">KIRENA</div>
+                <div class="text-sm" style="color: var(--text-color-secondary);">Estudio de Belleza y Skincare Coreano</div>
+            </div>
+        </div>
+
+        <div class="kirena-login-frame w-full">
+            <div class="w-full surface-card py-6 px-5 sm:px-7 kirena-login-card">
+                <div class="text-center mb-5">
+                    <span class="kirena-pill-badge mb-3">Bienvenido de nuevo</span>
+                    <div class="text-900 text-3xl font-semibold mb-2">Kirena Studio</div>
+                    <span class="text-600 font-medium">Inicia sesión para continuar</span>
+                </div>
+
+                <form [formGroup]="loginForm" (ngSubmit)="login()">
+                    <p *ngIf="errorMessage" role="alert" class="mb-4">{{ errorMessage }}</p>
+
+                    <div class="mb-4">
+                        <label for="email1" class="block text-900 text-base font-semibold mb-2">Correo electrónico</label>
+                        <input id="email1" type="email" formControlName="email" placeholder="Correo electrónico" autocomplete="email" pInputText class="w-full" style="padding: 0.95rem 1.1rem;">
+                        <small *ngIf="loginForm.controls.email.invalid && loginForm.controls.email.touched" class="block mt-1 text-red-500">
+                            Ingresa un correo electrónico válido.
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password1" class="block text-900 font-semibold text-base mb-2">Contraseña</label>
+                        <p-password id="password1" formControlName="password" [feedback]="false" placeholder="Contraseña" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full p-3"></p-password>
+                        <small *ngIf="loginForm.controls.password.invalid && loginForm.controls.password.touched" class="block mt-1 text-red-500">
+                            La contraseña es obligatoria.
+                        </small>
+                    </div>
+
+                    <div class="flex align-items-center justify-content-between mb-5 gap-3 flex-wrap">
+                        <div class="flex align-items-center">
+                            <p-checkbox id="rememberme1" [binary]="true" [ngModel]="rememberMe" [ngModelOptions]="{ standalone: true }" (ngModelChange)="onRememberChange($event)" styleClass="mr-2"></p-checkbox>
+                            <label for="rememberme1" class="text-sm cursor-pointer" style="color: var(--text-color);">Recuérdame</label>
+                        </div>
+                        <a class="font-medium no-underline text-sm cursor-pointer" style="color: #5b93ba;" (click)="openForgotPassword()">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    <button pButton pRipple type="submit" label="Iniciar sesión" class="w-full p-3 text-lg" [loading]="submitting"></button>
+
+                    <div class="text-center mt-4 pt-3" style="border-top: 1px solid var(--surface-border);">
+                        <span class="text-sm" style="color: var(--text-color-secondary);">¿No tienes cuenta? </span>
+                        <a class="font-semibold no-underline text-sm cursor-pointer" style="color: #c96f91;" (click)="goToRegister()">Crea una</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-dialog header="Recuperar contraseña" [(visible)]="forgotVisible" [modal]="true" [closable]="!forgotSubmitting" [style]="{ width: '32rem', maxWidth: '95vw' }">
+    <ng-container *ngIf="forgotStep === 'request'">
+        <form [formGroup]="requestCodeForm" (ngSubmit)="requestResetCode()" class="p-fluid">
+            <p class="mt-0 mb-4 text-sm" style="color: var(--text-color-secondary);">
+                Ingresa tu correo electrónico registrado y te enviaremos un código de verificación de un solo uso (6 dígitos) válido por 10 minutos.
+            </p>
+
+            <p *ngIf="forgotErrorMessage" role="alert" class="mb-3">{{ forgotErrorMessage }}</p>
+
+            <div class="field mb-4">
+                <label for="request-email" class="font-semibold">Correo electrónico</label>
+                <input id="request-email" type="email" pInputText formControlName="email" placeholder="correo@ejemplo.com" autocomplete="email">
+                <small *ngIf="requestCodeForm.controls.email.invalid && requestCodeForm.controls.email.touched" class="text-red-500">
+                    Ingresa un correo electrónico válido.
+                </small>
+            </div>
+
+            <div class="flex align-items-center justify-content-between gap-2 flex-wrap">
+                <a class="text-sm font-medium cursor-pointer no-underline" style="color: #5b93ba;" (click)="goToVerifyStepManually()">Ya tengo un código</a>
+                <div class="flex gap-2 justify-content-end">
+                    <button pButton type="button" label="Cancelar" class="p-button-secondary" (click)="forgotVisible = false" [disabled]="forgotSubmitting"></button>
+                    <button pButton type="submit" label="Enviar código" icon="pi pi-send" [loading]="forgotSubmitting"></button>
+                </div>
+            </div>
+        </form>
+    </ng-container>
+
+    <ng-container *ngIf="forgotStep === 'verify'">
+        <form [formGroup]="forgotForm" (ngSubmit)="submitForgotPassword()" class="p-fluid">
+            <p *ngIf="forgotErrorMessage" role="alert" class="mb-3">{{ forgotErrorMessage }}</p>
+
+            <div *ngIf="forgotSuccessMessage" class="mb-3 p-3 border-round-xl text-sm font-medium" style="background: #e3f1fa; color: #2c5b7c;">
+                <div>{{ forgotSuccessMessage }}</div>
+                <a *ngIf="forgotPreviewUrl" [href]="forgotPreviewUrl" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-semibold underline" style="color: #1f4e70;">
+                    Abrir vista previa del correo con el código
+                </a>
+            </div>
+
+            <div class="field mb-3">
+                <label for="forgot-email" class="font-semibold">Correo electrónico</label>
+                <input id="forgot-email" type="email" pInputText formControlName="email" placeholder="correo@ejemplo.com" autocomplete="email">
+                <small *ngIf="forgotForm.controls.email.invalid && forgotForm.controls.email.touched" class="text-red-500">
+                    Ingresa un correo electrónico válido.
+                </small>
+            </div>
+
+            <div class="field mb-3">
+                <label for="forgot-code" class="font-semibold">Código de un solo uso (6 dígitos)</label>
+                <input id="forgot-code" type="text" inputmode="numeric" maxlength="6" pInputText formControlName="code" placeholder="Ej. 482910" autocomplete="one-time-code">
+                <small *ngIf="forgotForm.controls.code.invalid && forgotForm.controls.code.touched" class="text-red-500">
+                    Ingresa el código numérico de 6 dígitos.
+                </small>
+            </div>
+
+            <div class="field mb-3">
+                <label for="forgot-password" class="font-semibold">Nueva contraseña</label>
+                <p-password id="forgot-password" formControlName="newPassword" [feedback]="false" placeholder="Mínimo 6 caracteres" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full"></p-password>
+                <small *ngIf="forgotForm.controls.newPassword.invalid && forgotForm.controls.newPassword.touched" class="text-red-500">
+                    Mínimo 6 caracteres.
+                </small>
+            </div>
+
+            <div class="field mb-4">
+                <label for="forgot-confirm-password" class="font-semibold">Confirmar nueva contraseña</label>
+                <p-password id="forgot-confirm-password" formControlName="confirmPassword" [feedback]="false" placeholder="Repite tu nueva contraseña" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full"></p-password>
+                <small *ngIf="forgotForm.controls.confirmPassword.invalid && forgotForm.controls.confirmPassword.touched" class="text-red-500">
+                    Confirma tu nueva contraseña.
+                </small>
+            </div>
+
+            <div class="flex align-items-center justify-content-between gap-2 flex-wrap">
+                <button pButton type="button" label="Cambiar correo" class="p-button-text p-button-sm" (click)="backToRequestStep()" [disabled]="forgotSubmitting"></button>
+                <div class="flex gap-2 justify-content-end">
+                    <button pButton type="button" [label]="forgotCompleted ? 'Listo' : 'Cancelar'" class="p-button-secondary" (click)="forgotVisible = false" [disabled]="forgotSubmitting"></button>
+                    <button *ngIf="!forgotCompleted" pButton type="submit" label="Actualizar contraseña" icon="pi pi-check" [loading]="forgotSubmitting"></button>
+                </div>
+            </div>
+        </form>
+    </ng-container>
+</p-dialog>

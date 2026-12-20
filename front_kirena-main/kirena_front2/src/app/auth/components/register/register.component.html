@@ -1,0 +1,59 @@
+<div class="kirena-login-shell flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden px-3 py-5">
+    <div class="flex flex-column align-items-center justify-content-center w-full" style="max-width: 34rem;">
+        <div class="flex align-items-center gap-3 mb-4">
+            <img src="assets/layout/images/{{layoutService.config().colorScheme === 'light' ? 'logo-dark' : 'logo-white'}}.svg" alt="Logo Kirena" class="w-4rem flex-shrink-0">
+            <div>
+                <div class="kirena-brand-wordmark text-2xl">KIRENA</div>
+                <div class="text-sm" style="color: var(--text-color-secondary);">Estudio de Belleza y Skincare Coreano</div>
+            </div>
+        </div>
+
+        <div class="kirena-login-frame w-full">
+            <div class="w-full surface-card py-6 px-5 sm:px-7 kirena-login-card">
+                <div class="text-center mb-5">
+                    <span class="kirena-pill-badge mb-3">Únete a Kirena</span>
+                    <div class="text-900 text-3xl font-semibold mb-2">Crear cuenta</div>
+                    <span class="text-600 font-medium">Registra tu usuario para ingresar a Kirena Studio</span>
+                </div>
+
+                <form [formGroup]="registerForm" (ngSubmit)="register()">
+                    <p *ngIf="errorMessage" role="alert" class="mb-4">{{ errorMessage }}</p>
+                    <p *ngIf="successMessage" class="mb-4 p-3 border-round-xl text-center font-medium" style="background: #e3f1fa; color: #2c5b7c;">
+                        {{ successMessage }}
+                    </p>
+
+                    <div class="mb-4">
+                        <label for="reg-name" class="block text-900 text-base font-semibold mb-2">Nombre</label>
+                        <input id="reg-name" type="text" formControlName="name" placeholder="Tu nombre completo" autocomplete="name" pInputText class="w-full" style="padding: 0.95rem 1.1rem;">
+                        <small *ngIf="registerForm.controls.name.invalid && registerForm.controls.name.touched" class="block mt-1 text-red-500">
+                            El nombre es obligatorio.
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reg-email" class="block text-900 text-base font-semibold mb-2">Correo electrónico</label>
+                        <input id="reg-email" type="email" formControlName="email" placeholder="correo@ejemplo.com" autocomplete="email" pInputText class="w-full" style="padding: 0.95rem 1.1rem;">
+                        <small *ngIf="registerForm.controls.email.invalid && registerForm.controls.email.touched" class="block mt-1 text-red-500">
+                            Ingresa un correo electrónico válido.
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="reg-password" class="block text-900 font-semibold text-base mb-2">Contraseña</label>
+                        <p-password id="reg-password" formControlName="password" [feedback]="false" placeholder="Mínimo 6 caracteres" [toggleMask]="true" styleClass="w-full" inputStyleClass="w-full p-3"></p-password>
+                        <small *ngIf="registerForm.controls.password.invalid && registerForm.controls.password.touched" class="block mt-1 text-red-500">
+                            La contraseña debe tener al menos 6 caracteres.
+                        </small>
+                    </div>
+
+                    <button pButton pRipple type="submit" label="Crear cuenta" class="w-full p-3 text-lg mb-4" [loading]="submitting"></button>
+
+                    <div class="text-center pt-3" style="border-top: 1px solid var(--surface-border);">
+                        <span class="text-sm" style="color: var(--text-color-secondary);">¿Ya tienes una cuenta? </span>
+                        <a class="font-semibold no-underline text-sm cursor-pointer" style="color: #5b93ba;" (click)="goToLogin()">Inicia sesión</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

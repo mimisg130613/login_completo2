@@ -1,0 +1,21 @@
+
+> front-angular-nest@0.0.0 start
+> ng serve --port 4201
+
+Initial chunk files | Names         |  Raw size
+styles.css          | styles        | 468.57 kB | 
+polyfills.js        | polyfills     |  88.09 kB | 
+main.js             | main          |   2.10 kB | 
+chunk-4WXVOEFY.js   | -             |   1.46 kB | 
+
+                    | Initial total | 560.22 kB
+
+Lazy chunk files    | Names         |  Raw size
+chunk-AYYSBGD6.js   | admin-module  | 175.17 kB | 
+chunk-P4DD5GSV.js   | auth-module   |  48.00 kB | 
+chunk-37KKSDMT.js   | -             |   7.31 kB | 
+
+Application bundle generation complete. [2.899 seconds]
+
+Watch mode enabled. Watching for file changes...
+  ➜  Local:   http://localhost:4201/

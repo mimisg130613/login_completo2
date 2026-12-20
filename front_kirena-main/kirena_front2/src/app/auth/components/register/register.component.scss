@@ -1,0 +1,29 @@
+.kirena-login-shell {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(244, 205, 219, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(199, 227, 244, 0.56) 0%, transparent 45%),
+        #faf6f8;
+}
+
+.kirena-login-frame {
+    border-radius: 30px;
+    padding: 0.35rem;
+    background: linear-gradient(145deg, #f3cddb 0%, #e7eef5 50%, #c7e3f4 100%);
+    box-shadow: 0 18px 42px rgba(185, 144, 165, 0.14);
+}
+
+.kirena-login-card {
+    border-radius: 27px;
+    background: #fffcfd;
+}
+
+.kirena-pill-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #7d4961;
+    background: linear-gradient(135deg, #fae6ee 0%, #e2f1fa 100%);
+    border: 1px solid #f0d3df;
+}

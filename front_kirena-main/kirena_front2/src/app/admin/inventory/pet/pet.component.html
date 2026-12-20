@@ -1,0 +1,91 @@
+<div class="card">
+    <p *ngIf="errorMessage && !visible" role="alert">{{ errorMessage }}</p>
+    <p-toolbar styleClass="mb-4">
+        <ng-template pTemplate="left">
+            <button pButton type="button" label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()" [disabled]="loading || saving || deletingId !== null"></button>
+        </ng-template>
+        <ng-template pTemplate="right">
+            <button pButton type="button" label="Exportar" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
+        </ng-template>
+    </p-toolbar>
+    <p-table #dt [value]="pets" [columns]="cols" responsiveLayout="scroll" [(rows)]="rows" [(first)]="first" [loading]="loading" [paginator]="true"
+        [rowsPerPageOptions]="[10, 20, 30]" [showCurrentPageReport]="true"
+        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros" dataKey="id">
+        <ng-template pTemplate="caption">
+            <div class="flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2 class="m-0">Administrar registros</h2>
+                <span class="kirena-brand-tag">Catálogo Kirena</span>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="header">
+            <tr><th>ID</th><th>Nombre</th><th>Imagen</th><th>Categoría</th><th>Edad</th><th>Género</th><th>Estado</th><th>Acciones</th></tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pet>
+            <tr>
+                <td><span class="kirena-id-chip">#{{ pet.id }}</span></td>
+                <td class="font-medium">{{ pet.name }}</td>
+                <td><img *ngIf="pet.image" [src]="pet.image" [alt]="pet.name" width="76" class="kirena-thumb"></td>
+                <td>{{ pet.breed?.name }}</td>
+                <td>{{ pet.age }}</td>
+                <td>{{ pet.gender }}</td>
+                <td><span class="kirena-status-pill">{{ formatStatus(pet.status) }}</span></td>
+                <td>
+                    <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" aria-label="Editar registro" (click)="editPet(pet)" [disabled]="loading || saving || deletingId !== null"></button>
+                    <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-warning" aria-label="Eliminar registro" (click)="deletePet(pet)" [disabled]="loading || saving || deletingId !== null"></button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr><td colspan="8" class="text-center py-4" style="color: var(--text-color-secondary);">No se encontraron registros.</td></tr>
+        </ng-template>
+    </p-table>
+</div>
+
+
+<p-dialog [header]="petId === null ? 'Nuevo registro' : 'Editar registro'" [(visible)]="visible" [modal]="true"
+    [closable]="!saving" [closeOnEscape]="!saving" [style]="{ width: '36rem', maxWidth: '95vw' }">
+    <form [formGroup]="petForm" (ngSubmit)="savePet()" class="p-fluid">
+        <fieldset [disabled]="saving" class="border-none p-0 m-0">
+            <div class="field">
+                <label for="pet-name">Nombre</label>
+                <input id="pet-name" pInputText formControlName="name" maxlength="100" autocomplete="off">
+                <small *ngIf="petForm.controls.name.invalid && petForm.controls.name.touched" class="text-red-500">Ingresa un nombre de hasta 100 caracteres.</small>
+            </div>
+            <div class="field">
+                <label for="pet-breed">Categoría</label>
+                <p-dropdown inputId="pet-breed" [options]="breeds" optionLabel="name" optionValue="id"
+                    formControlName="breed" placeholder="Selecciona una categoría" [autoDisplayFirst]="false"
+                    appendTo="body"></p-dropdown>
+                <small *ngIf="breedsLoading">Cargando categorías...</small>
+                <small *ngIf="petForm.controls.breed.invalid && petForm.controls.breed.touched" class="text-red-500">Selecciona una categoría.</small>
+                <small *ngIf="!breedsLoading && !breedErrorMessage && breeds.length === 0">Crea una categoría antes de agregar un registro.</small>
+                <p *ngIf="breedErrorMessage" role="alert" class="text-red-500">{{ breedErrorMessage }}</p>
+            </div>
+            <div class="field">
+                <label for="pet-age">Edad</label>
+                <input id="pet-age" pInputText type="number" formControlName="age" min="0" step="1">
+                <small *ngIf="petForm.controls.age.invalid && petForm.controls.age.touched" class="text-red-500">Ingresa un número entero mayor o igual a cero.</small>
+            </div>
+            <div class="field">
+                <label for="pet-gender">Género</label>
+                <input id="pet-gender" pInputText formControlName="gender" maxlength="100">
+                <small *ngIf="petForm.controls.gender.invalid && petForm.controls.gender.touched" class="text-red-500">Ingresa un género de hasta 100 caracteres.</small>
+            </div>
+            <div class="field">
+                <label for="pet-image">URL o ruta de imagen</label>
+                <input id="pet-image" pInputText formControlName="image" maxlength="255">
+                <small *ngIf="petForm.controls.image.invalid && petForm.controls.image.touched" class="text-red-500">Usa hasta 255 caracteres.</small>
+            </div>
+            <div class="field">
+                <label for="pet-status">Estado</label>
+                <p-dropdown inputId="pet-status" [options]="statusOptions" optionLabel="label" optionValue="value" formControlName="status" appendTo="body"></p-dropdown>
+            </div>
+        </fieldset>
+        <p *ngIf="errorMessage" role="alert" class="text-red-500">{{ errorMessage }}</p>
+        <div class="flex gap-2 mt-3">
+            <button pButton type="button" label="Cancelar" class="p-button-secondary" (click)="visible = false" [disabled]="saving"></button>
+            <button pButton type="submit" label="Guardar" icon="pi pi-check" [loading]="saving"
+                [disabled]="saving || breedsLoading || !!breedErrorMessage || breeds.length === 0"></button>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,11 @@
+.layout-footer {
+    transition: margin-left $transitionDuration;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 0 0.5rem 0;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--surface-border);
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+}

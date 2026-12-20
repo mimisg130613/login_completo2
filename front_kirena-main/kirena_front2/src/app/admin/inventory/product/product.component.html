@@ -1,0 +1,187 @@
+<div class="grid">
+    <div class="col-12">
+        <div class="card px-4 py-4 md:px-6 md:py-5">
+            <div *ngIf="modeMessage" class="mb-3 p-3 border-round-xl text-sm font-medium" style="background: #e2f1fa; color: #2c5b7c; border: 1px solid #c7e3f4;">
+                <i class="pi pi-info-circle mr-2"></i>{{ modeMessage }}
+            </div>
+
+            <p *ngIf="errorMessage && !productDialog" role="alert" class="mb-3">{{ errorMessage }}</p>
+
+            <p-toolbar styleClass="mb-4">
+                <ng-template pTemplate="left">
+                    <div class="my-2">
+                        <button pButton pRipple type="button" label="Nuevo" icon="pi pi-plus" class="p-button-success mr-2" (click)="openNew()" [disabled]="loading || saving"></button>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="right">
+                    <button pButton pRipple type="button" label="Exportar" icon="pi pi-upload" class="p-button-help" (click)="dt.exportCSV()"></button>
+                </ng-template>
+            </p-toolbar>
+
+            <p-table #dt [value]="products" [columns]="cols" responsiveLayout="scroll" [rows]="10" [paginator]="true"
+                [rowsPerPageOptions]="[10, 20, 30]" [showCurrentPageReport]="true" [loading]="loading"
+                [globalFilterFields]="['id', 'nombre', 'marca', 'categoria', 'precio', 'stock', 'estado']"
+                currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} productos" dataKey="id">
+                <ng-template pTemplate="caption">
+                    <div class="flex flex-column md:flex-row md:justify-content-between md:align-items-center gap-3">
+                        <h5 class="m-0">Administrar Productos · Kirena</h5>
+                        <span class="block mt-2 md:mt-0 p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')" placeholder="Buscar..." class="w-full sm:w-auto"/>
+                        </span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="id">Id <p-sortIcon field="id"></p-sortIcon></th>
+                        <th pSortableColumn="nombre">Nombre <p-sortIcon field="nombre"></p-sortIcon></th>
+                        <th>Imagen</th>
+                        <th pSortableColumn="precio">Precio <p-sortIcon field="precio"></p-sortIcon></th>
+                        <th pSortableColumn="categoria">Categoría <p-sortIcon field="categoria"></p-sortIcon></th>
+                        <th pSortableColumn="stock">Stock <p-sortIcon field="stock"></p-sortIcon></th>
+                        <th pSortableColumn="estado">Estado <p-sortIcon field="estado"></p-sortIcon></th>
+                        <th>Acciones</th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-product>
+                    <tr>
+                        <td style="width:8%; min-width:3rem;">
+                            <span class="p-column-title">Id</span>
+                            <span class="kirena-id-chip">#{{ product.id ?? '-' }}</span>
+                        </td>
+                        <td style="width:22%; min-width:11rem;">
+                            <span class="p-column-title">Nombre</span>
+                            <div class="font-semibold">{{ product.nombre }}</div>
+                            <small style="color: var(--text-color-secondary);">
+                                {{ product.marca }}<span *ngIf="product.contenido"> · {{ product.contenido }}</span>
+                            </small>
+                        </td>
+                        <td style="width:12%; min-width:7rem;">
+                            <span class="p-column-title">Imagen</span>
+                            <img *ngIf="product.imagen" [src]="product.imagen" [alt]="product.nombre" width="72" height="72" class="kirena-thumb"/>
+                            <span *ngIf="!product.imagen" class="kirena-no-img"><i class="pi pi-image"></i></span>
+                        </td>
+                        <td style="width:12%; min-width:6rem;">
+                            <span class="p-column-title">Precio</span>
+                            <span class="font-semibold" style="color: #7c4b62;">{{ product.precio | currency:'USD' }}</span>
+                        </td>
+                        <td style="width:16%; min-width:9rem;">
+                            <span class="p-column-title">Categoría</span>
+                            <span class="kirena-cat-pill">{{ product.categoria }}</span>
+                        </td>
+                        <td style="width:10%; min-width:6rem;">
+                            <span class="p-column-title">Stock</span>
+                            <span class="kirena-stock-pill" [class.kirena-stock-low]="product.stock <= 5">{{ product.stock }} uds.</span>
+                        </td>
+                        <td style="width:12%; min-width:8rem;">
+                            <span class="p-column-title">Estado</span>
+                            <span class="kirena-status-pill" [class.kirena-status-agotado]="product.estado === 'AGOTADO'">
+                                {{ product.estado }}
+                            </span>
+                        </td>
+                        <td style="width:12%; min-width:8rem;">
+                            <div class="flex">
+                                <button pButton pRipple type="button" icon="pi pi-pencil" class="p-button-rounded p-button-success mr-2" aria-label="Editar producto" (click)="editProduct(product)" [disabled]="saving"></button>
+                                <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-rounded p-button-warning" aria-label="Eliminar producto" (click)="deleteProduct(product)" [disabled]="saving"></button>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8" class="text-center py-5" style="color: var(--text-color-secondary);">
+                            No hay productos cosméticos registrados todavía. Haz clic en <strong>Nuevo</strong> para agregar uno.
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>
+
+<p-dialog [header]="product.id ? 'Editar Producto' : 'Nuevo Producto · Kirena Skincare'" [(visible)]="productDialog"
+    [modal]="true" [closable]="!saving" [closeOnEscape]="!saving" [style]="{ width: '44rem', maxWidth: '95vw' }"
+    [draggable]="false" [resizable]="false" class="p-fluid">
+    <form (ngSubmit)="saveProduct()">
+        <div class="grid">
+            <div class="col-12 md:col-7 field">
+                <label for="prod-nombre" class="font-semibold">Nombre del producto *</label>
+                <input id="prod-nombre" pInputText name="nombre" [(ngModel)]="product.nombre" maxlength="150"
+                    placeholder="Ej. Advanced Snail 96 Mucin Essence" autocomplete="off">
+                <small *ngIf="submitted && !product.nombre?.trim()" class="ng-dirty ng-invalid text-red-500">El nombre es obligatorio.</small>
+            </div>
+
+            <div class="col-12 md:col-5 field">
+                <label for="prod-marca" class="font-semibold">Marca coreana *</label>
+                <input id="prod-marca" pInputText name="marca" [(ngModel)]="product.marca" maxlength="100"
+                    placeholder="Ej. COSRX, Beauty of Joseon, Laneige" autocomplete="off">
+                <small *ngIf="submitted && !product.marca?.trim()" class="ng-dirty ng-invalid text-red-500">La marca es obligatoria.</small>
+            </div>
+
+            <div class="col-12 md:col-6 field">
+                <label for="prod-categoria" class="font-semibold">Categoría *</label>
+                <p-dropdown inputId="prod-categoria" name="categoria" [options]="categories" optionLabel="label" optionValue="value"
+                    [(ngModel)]="product.categoria" (onChange)="onCategoryChange($event.value)"
+                    placeholder="Selecciona una categoría" appendTo="body"></p-dropdown>
+            </div>
+
+            <div class="col-12 md:col-6 field">
+                <label for="prod-piel" class="font-semibold">Tipo de piel</label>
+                <p-dropdown inputId="prod-piel" name="tipoPiel" [options]="skinTypes" optionLabel="label" optionValue="value"
+                    [(ngModel)]="product.tipoPiel" placeholder="Selecciona tipo de piel" appendTo="body"></p-dropdown>
+            </div>
+
+            <div class="col-12 md:col-3 field">
+                <label for="prod-contenido" class="font-semibold">Contenido</label>
+                <input id="prod-contenido" pInputText name="contenido" [(ngModel)]="product.contenido" maxlength="50"
+                    placeholder="Ej. 100 ml">
+            </div>
+
+            <div class="col-12 md:col-3 field">
+                <label for="prod-precio" class="font-semibold">Precio (USD) *</label>
+                <input id="prod-precio" pInputText type="number" name="precio" [(ngModel)]="product.precio" min="0" step="0.01">
+                <small *ngIf="submitted && (product.precio === null || product.precio === undefined || product.precio < 0)" class="text-red-500">Precio inválido.</small>
+            </div>
+
+            <div class="col-12 md:col-3 field">
+                <label for="prod-stock" class="font-semibold">Stock *</label>
+                <input id="prod-stock" pInputText type="number" name="stock" [(ngModel)]="product.stock" min="0" step="1">
+                <small *ngIf="submitted && (product.stock === null || product.stock === undefined || product.stock < 0)" class="text-red-500">Stock inválido.</small>
+            </div>
+
+            <div class="col-12 md:col-3 field">
+                <label for="prod-estado" class="font-semibold">Estado</label>
+                <p-dropdown inputId="prod-estado" name="estado" [options]="statusOptions" optionLabel="label" optionValue="value"
+                    [(ngModel)]="product.estado" appendTo="body"></p-dropdown>
+            </div>
+
+            <div class="col-12 field">
+                <label for="prod-imagen" class="font-semibold">Imagen (URL o archivo)</label>
+                <div class="flex gap-2 align-items-center flex-wrap">
+                    <input id="prod-imagen" pInputText name="imagen" [(ngModel)]="product.imagen" placeholder="https://... o selecciona una imagen" class="flex-1">
+                    <label class="p-button p-button-help cursor-pointer m-0" style="width: auto;">
+                        <i class="pi pi-upload mr-2"></i>
+                        <span>Subir imagen</span>
+                        <input type="file" accept="image/*" (change)="onImageSelected($event)" hidden>
+                    </label>
+                </div>
+                <div *ngIf="product.imagen" class="mt-2">
+                    <img [src]="product.imagen" alt="Vista previa" width="90" class="kirena-thumb">
+                </div>
+            </div>
+
+            <div class="col-12 field">
+                <label for="prod-desc" class="font-semibold">Descripción e ingredientes clave</label>
+                <textarea id="prod-desc" name="descripcion" [(ngModel)]="product.descripcion" rows="3"
+                    class="p-inputtext w-full" placeholder="Ej. Con 96% de mucina de caracol, niacinamida y centella asiática para hidratar y reparar la piel."></textarea>
+            </div>
+        </div>
+
+        <p *ngIf="errorMessage" role="alert" class="mb-3">{{ errorMessage }}</p>
+
+        <div class="flex gap-2 justify-content-end mt-2">
+            <button pButton pRipple type="button" label="Cancelar" icon="pi pi-times" class="p-button-text" (click)="productDialog = false" [disabled]="saving"></button>
+            <button pButton pRipple type="submit" label="Guardar" icon="pi pi-check" [loading]="saving" [disabled]="saving"></button>
+        </div>
+    </form>
+</p-dialog>

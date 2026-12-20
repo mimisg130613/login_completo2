@@ -1,0 +1,15 @@
+- Building...
+
+<anonymous_script>:1
+﻿{
+^
+
+[Failed to load PostCSS config: Failed to load PostCSS config (searchPath: C:/Users/PC GAMER/OneDrive/Desktop/Proyecto nv/front_kirena_actualizado/front_kirena-main/kirena_front2/.angular/vite-root/front_angular_nest): [SyntaxError] Unexpected token '﻿', "﻿{
+  "name"... is not valid JSON
+SyntaxError: Unexpected token '﻿', "﻿{
+  "name"... is not valid JSON
+    at JSON.parse (<anonymous>)
+    at jsonLoader (file:///C:/Users/PC%20GAMER/OneDrive/Desktop/Proyecto%20nv/front_kirena_actualizado/front_kirena-main/kirena_front2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25734:41)
+    at Object.search (file:///C:/Users/PC%20GAMER/OneDrive/Desktop/Proyecto%20nv/front_kirena_actualizado/front_kirena-main/kirena_front2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:25895:25)]
+
+Node.js v24.22.1
